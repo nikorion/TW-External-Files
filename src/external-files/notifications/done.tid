@@ -1,0 +1,12 @@
+title: $:/plugins/nikorion/external-files/notifications/done
+
+\import [[$:/plugins/nikorion/external-files/language/lingo]]
+\whitespace trim
+<!-- Variables set by modules/startup.js: nk-file-name, nk-file-status
+(created, overwritten or reused). -->
+<p><<external-files-lingo Notifications/Done>></p>
+<%if [<nk-file-status>match[reused]] %>
+<p><<external-files-lingo Notifications/Reused>></p>
+<%elseif [<nk-file-status>match[overwritten]] %>
+<p><<external-files-lingo Notifications/Overwritten>></p>
+<%endif%>

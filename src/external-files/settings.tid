@@ -1,0 +1,60 @@
+title: $:/plugins/nikorion/external-files/settings
+tags: $:/tags/ControlPanel/SettingsTab
+caption: External Files
+type: text/vnd.tiddlywiki
+
+\whitespace trim
+
+\procedure nk-external-files-reset(key)
+<$list filter="[[$:/config/nikorion/external-files/]addsuffix<key>is[tiddler]]" variable="configTitle">
+<$button tooltip=<<external-files-lingo-text Settings/ResetTooltip>> class="tc-btn-invisible">
+<$action-deletetiddler $tiddler=<<configTitle>>/>↺
+</$button>
+</$list>
+\end
+
+<h2>External Files</h2>
+
+<p><<external-files-lingo Settings/Intro>></p>
+
+<p>
+<%if [{$:/temp/nikorion/external-files/available}match[yes]] %>
+<<external-files-lingo Settings/Status/Available>>
+<%else%>
+<<external-files-lingo Settings/Status/Unavailable>>
+<%endif%>
+</p>
+
+<table class="tc-pref-table tc-table-no-border">
+<tbody>
+<tr>
+<td><<external-files-lingo Settings/Label/MinSize>></td>
+<td><$edit-text tiddler="$:/config/nikorion/external-files/min-size" tag="input" type="number" min="0" size="6"/>&#32;<<external-files-lingo Settings/Unit/KB>></td>
+<td><em><<external-files-lingo Settings/DefaultLabel>>&#32;<code>32</code></em></td>
+<td><<nk-external-files-reset min-size>></td>
+</tr>
+<tr>
+<td><<external-files-lingo Settings/Label/MaxSize>></td>
+<td><$edit-text tiddler="$:/config/nikorion/external-files/max-size" tag="input" type="number" min="0" size="6"/>&#32;<<external-files-lingo Settings/Unit/MB>></td>
+<td><em><<external-files-lingo Settings/DefaultLabel>>&#32;<code>100</code></em></td>
+<td><<nk-external-files-reset max-size>></td>
+</tr>
+<tr>
+<td><<external-files-lingo Settings/Label/Types>></td>
+<td><$edit-text tiddler="$:/config/nikorion/external-files/types" tag="input" size="40"/></td>
+<td><em><<external-files-lingo Settings/DefaultLabel>>&#32;<code>image/ audio/ video/ font/ application/</code></em></td>
+<td><<nk-external-files-reset types>></td>
+</tr>
+<tr>
+<td><<external-files-lingo Settings/Label/Collision>></td>
+<td><$select tiddler="$:/config/nikorion/external-files/collision" field="text" default="rename">
+<option value="rename"><<external-files-lingo-text Settings/Option/Rename>></option>
+<option value="overwrite"><<external-files-lingo-text Settings/Option/Overwrite>></option>
+</$select></td>
+<td><em><<external-files-lingo Settings/DefaultLabel>>&#32;<code>rename</code></em></td>
+<td><<nk-external-files-reset collision>></td>
+</tr>
+</tbody>
+</table>
+
+<<external-files-lingo Settings/Notes>>

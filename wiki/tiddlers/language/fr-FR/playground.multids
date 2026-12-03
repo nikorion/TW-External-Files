@@ -1,0 +1,13 @@
+title: $:/nikorion/language/fr-FR/Playground/
+
+Title: !! Bac à sable
+Intro: Glissez une image, un PDF ou une police sur ce wiki. Au-dessus du seuil de taille, le fichier est écrit dans `wiki/files/` et la fenêtre d'import propose un tiddler qui pointe vers lui ; en dessous, il est intégré comme d'habitude. Ouvrez une image intégrée et utilisez le bouton //sortir ce fichier// de sa barre d'outils pour l'écrire à part.
+Status: Serveur
+Available: fait tourner External Files
+Unavailable: ne fait pas tourner External Files (relancez `pnpm dev`)
+Threshold: Seuil de taille
+Limit: Taille maximale
+Collision: Collision de noms
+ExternalHeading: !!! Tiddlers qui pointent vers un fichier
+EmbeddedHeading: !!! Tiddlers binaires encore intégrés
+None: //Aucun.//

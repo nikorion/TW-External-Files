@@ -1,0 +1,9 @@
+title: $:/plugins/nikorion/external-files/language/en-GB/
+
+Buttons/Externalise/Caption: move to files folder
+Buttons/Externalise/Hint: Write the content of this tiddler to the files folder of the wiki, and keep only a link to it
+Notifications/Failed: ''External Files'': could not write //<$text text=<<nk-file-name>>/>// to the files folder.
+Notifications/Embedded: The file was imported into the wiki as usual instead.
+Notifications/Done: ''External Files'': content written to <code>files/<$text text=<<nk-file-name>>/></code>.
+Notifications/Reused: The same file was already there: it is used as is.
+Notifications/Overwritten: A file of the same name was replaced.

@@ -1,0 +1,46 @@
+title: $:/plugins/nikorion/external-files/language/lingo
+tags: $:/tags/Global
+
+<!--
+External Files i18n. Two separate entry points, on purpose.
+
+Why two and not one: in TiddlyWiki, "render wikitext" and "return a string" are
+two distinct, non-interchangeable mechanisms.
+  - `external-files-lingo` (\procedure) → RENDERS the wikitext (widgets,
+    variables such as the file name of a notification, backticks → <code>…).
+    Use it in a tiddler body / for prose.
+  - `external-files-lingo-text` (\function) → returns a RAW string
+    (unrendered). The only form that can be dropped into an attribute
+    (tooltip=<<…>>). Does not render wikitext.
+A \procedure cannot serve as an attribute value (its body is a widget, not a
+string); a \function cannot render wikitext. Hence both.
+
+Why the lang→en-GB→key fallback is repeated in each rather than factored into a
+shared helper \function: a custom \function called as a direct filter operator
+(`[my-fn<arg>]`) does NOT bind its operand to the parameter in TW 5.4 — it
+silently yields nothing. Also note the strings are SHADOW tiddlers (packaged in
+the plugin), so existence must be tested with `get[text]`, never
+`is[tiddler]`/`!is[missing]` (which match real, non-shadow tiddlers only).
+-->
+
+\procedure external-files-lingo(title)
+\whitespace trim
+<$let _prefix="$:/plugins/nikorion/external-files/language/"
+      _lang={{{ [[$:/language]get[text]get[name]] }}}
+      _suffix={{{ [[/]addsuffix<title>] }}}
+      _key={{{ [<_lang>addprefix<_prefix>addsuffix<_suffix>] }}}>
+<%if [<_key>get[text]] %>
+<$transclude $tiddler=<<_key>>/>
+<%else%>
+<$transclude $tiddler={{{ [[en-GB]addprefix<_prefix>addsuffix<_suffix>] }}}/>
+<%endif%>
+</$let>
+\end
+
+\function external-files-lingo-text(title)
+[[$:/language]get[text]get[name]else[en-GB]] [[en-GB]]
++[addprefix[$:/plugins/nikorion/external-files/language/]] +[addsuffix[/]]
++[addsuffix<title>]
++[get[text]] +[limit[1]]
+:else[<title>]
+\end

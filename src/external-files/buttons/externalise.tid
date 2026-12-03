@@ -1,0 +1,19 @@
+title: $:/plugins/nikorion/external-files/buttons/externalise
+tags: $:/tags/ViewToolbar
+caption: {{$:/plugins/nikorion/external-files/images/icon}} <<external-files-lingo Buttons/Externalise/Caption>>
+description: <<external-files-lingo Buttons/Externalise/Hint>>
+list-after: $:/core/ui/Buttons/edit
+
+\whitespace trim
+<!-- Shown only for a real binary tiddler that still holds its content, on a
+wiki whose server runs External Files. -->
+<$list filter="[{$:/temp/nikorion/external-files/available}match[yes]] :and[<currentTiddler>is[tiddler]is[binary]!has[_canonical_uri]]" variable="ignore">
+<$button message="nk-external-files-externalise" param=<<currentTiddler>> tooltip=<<external-files-lingo-text Buttons/Externalise/Hint>> aria-label=<<external-files-lingo-text Buttons/Externalise/Caption>> class=<<tv-config-toolbar-class>>>
+<%if [<tv-config-toolbar-icons>match[yes]] %>
+{{$:/plugins/nikorion/external-files/images/icon}}
+<%endif%>
+<%if [<tv-config-toolbar-text>match[yes]] %>
+<span class="tc-btn-text"><$text text=<<external-files-lingo-text Buttons/Externalise/Caption>>/></span>
+<%endif%>
+</$button>
+</$list>

@@ -1,0 +1,12 @@
+title: $:/plugins/nikorion/external-files/notifications/failed
+
+\import [[$:/plugins/nikorion/external-files/language/lingo]]
+\whitespace trim
+<!-- Variables set by modules/startup.js: nk-file-name, nk-error-code,
+nk-error-detail, nk-max-size, nk-fallback ("yes": the file was embedded in the
+wiki instead). -->
+<p><<external-files-lingo Notifications/Failed>></p>
+<p><$transclude $variable="external-files-lingo" title={{{ [<nk-error-code>addprefix[Errors/]] }}}/></p>
+<%if [<nk-fallback>match[yes]] %>
+<p><<external-files-lingo Notifications/Embedded>></p>
+<%endif%>

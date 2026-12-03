@@ -1,0 +1,6 @@
+title: $:/config/nikorion/external-files/
+
+min-size: 32
+max-size: 100
+types: image/ audio/ video/ font/ application/
+collision: rename

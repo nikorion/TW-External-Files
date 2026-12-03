@@ -1,0 +1,6 @@
+title: $:/plugins/nikorion/external-files/images/icon
+tags: $:/tags/Image
+
+<!-- Wikitext, not image/svg+xml: the SVG is inlined, so the toolbar colours
+it like the core icons (an image/svg+xml tiddler would render as an <img>). -->
+<svg class="tc-image-nk-external-files tc-image-button" width="22pt" height="22pt" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg"><g fill-rule="evenodd"><path d="M20 8h56l24 24v32H88V40H68V20H32v88h32v12H20z"/><path d="M52 86h44V74l24 18-24 18V98H52z"/></g></svg>

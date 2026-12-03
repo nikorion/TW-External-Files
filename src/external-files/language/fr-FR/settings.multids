@@ -1,0 +1,16 @@
+title: $:/plugins/nikorion/external-files/language/fr-FR/Settings/
+
+Intro: Sur un wiki servi par Node.js, les fichiers binaires que vous glissez ou importez sont écrits dans le dossier `files` du wiki au lieu d'y être intégrés. Ces réglages sont lus par le navigateur et par le serveur.
+Status/Available: ✅ Le serveur de ce wiki fait tourner External Files.
+Status/Unavailable: ℹ️ Inactif ici : ce wiki n'est pas servi par un serveur Node.js qui fait tourner External Files (wiki mono-fichier, ou serveur pas redémarré depuis l'installation du plugin). Les fichiers sont importés comme d'habitude.
+Label/MinSize: Taille minimale pour sortir un fichier (les plus petits restent intégrés)
+Label/MaxSize: Taille maximale acceptée par le serveur (0 : sans limite)
+Label/Types: Types sortis (un type, ou une famille terminée par `/`)
+Label/Collision: Quand un autre fichier du même nom existe
+Option/Rename: Renommer le nouveau (photo-2.png)
+Option/Overwrite: Remplacer le fichier existant
+Unit/KB: Kio
+Unit/MB: Mio
+DefaultLabel: défaut :
+ResetTooltip: Revenir à la valeur par défaut
+Notes: Seuls les types binaires sont concernés (les images SVG, par exemple, sont du texte et restent toujours intégrées). Un fichier identique à un fichier déjà présent dans le dossier n'est pas copié deux fois.

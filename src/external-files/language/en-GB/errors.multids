@@ -1,0 +1,15 @@
+title: $:/plugins/nikorion/external-files/language/en-GB/Errors/
+
+csrf: The server refused the request: the `X-Requested-With: TiddlyWiki` header is missing.
+unauthorised: You are not allowed to write to this wiki.
+bad-name: The file name cannot be used, even once cleaned up.
+too-large: The file is larger than the limit set in the settings (<<nk-max-size>> MiB).
+write-failed: The server could not write the file (full disk, missing rights?). See the server console.
+upload-interrupted: The upload was interrupted.
+server-error: Unexpected error on the server. See the server console.
+network: The server could not be reached.
+not-available: This wiki is not served by a Node.js server running External Files.
+no-route: The server does not know External Files yet: restart it.
+not-loaded: The content of this tiddler has not been loaded yet: display it, then try again.
+empty: This tiddler has no content.
+other: Unexpected answer from the server: <$text text=<<nk-error-detail>>/>

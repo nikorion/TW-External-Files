@@ -1,0 +1,39 @@
+title: $:/plugins/nikorion/external-files/language/en-GB/readme
+type: text/vnd.tiddlywiki
+
+Keeps images, PDFs, fonts and other binary files //next to// a wiki served by Node.js instead of //inside// it. A dropped or imported file is written to the `files` folder of the wiki, and the wiki only keeps a small tiddler that points to it. The wiki stays light: the browser no longer receives every file encoded in the page at each load.
+
+! What it does
+
+When you drop a binary file onto the wiki, or choose one with the import button:
+
+# the file is sent as is to the server, which writes it to the `files` folder of the wiki (created if needed);
+# the import dialog then offers a tiddler named after the file, with its type and a `_canonical_uri` field such as `files/my%20photo.png`, and no content;
+# the image, PDF or font is displayed from the file, as with any external file in TiddlyWiki.
+
+The file is never read into the wiki first: nothing is left behind in the `tiddlers` folder.
+
+Small files (below 32 KiB by default) and text files (SVG images, JSON…) stay embedded as usual.
+
+If the file cannot be written (too large, server unreachable…), a notification says why and the file is imported into the wiki as usual.
+
+! Moving an existing file out
+
+A binary tiddler already in the wiki shows a //move to files folder// button in its toolbar: its content is written to the `files` folder, and the tiddler keeps its title and fields but loses its content, replaced by a link to the file. Links and transclusions to it keep working. The button only appears on a wiki served by a Node.js server running the plugin.
+
+! Settings
+
+//Control Panel → Settings → External Files//:
+
+* the minimum size of a file to write out;
+* the maximum size the server accepts (100 MiB by default);
+* the types concerned (by default every binary type: images, sounds, videos, fonts, PDF and other documents);
+* what to do when a //different// file of the same name already exists: rename the new one (`photo-2.png`, by default) or replace the old one. An //identical// file is never copied twice: the existing one is used.
+
+! Good to know
+
+* Only on a wiki served by Node.js (`tiddlywiki --listen`). After installing the plugin, restart the server: until then, files are imported as usual.
+* Back up the `files` folder with the wiki: the files are no longer in the tiddlers.
+* The links are relative (`files/…`): a single-file copy of the wiki shows the files if a `files` folder lies next to the HTML file.
+* Deleting the tiddler does not delete the file, and cancelling the import dialog leaves the file in the folder.
+* Writing to the `files` folder needs the same right as writing tiddlers. File names are cleaned up (no folder, no character or name refused by Windows).

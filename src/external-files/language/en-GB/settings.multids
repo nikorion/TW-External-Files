@@ -1,0 +1,16 @@
+title: $:/plugins/nikorion/external-files/language/en-GB/Settings/
+
+Intro: On a wiki served by Node.js, binary files you drop or import are written to the `files` folder of the wiki instead of being embedded in it. These settings are read by the browser and by the server.
+Status/Available: ✅ The server of this wiki runs External Files.
+Status/Unavailable: ℹ️ Not active here: this wiki is not served by a Node.js server running External Files (single-file wiki, or server not restarted since the plugin was installed). Files are imported as usual.
+Label/MinSize: Minimum size to write a file out (smaller files stay embedded)
+Label/MaxSize: Maximum size accepted by the server (0: no limit)
+Label/Types: Types written out (a type, or a family ending with `/`)
+Label/Collision: When a different file of the same name exists
+Option/Rename: Rename the new one (photo-2.png)
+Option/Overwrite: Replace the existing file
+Unit/KB: KiB
+Unit/MB: MiB
+DefaultLabel: default:
+ResetTooltip: Reset to the default value
+Notes: Only binary types are concerned (SVG images, for instance, are text and always stay embedded). A file identical to one already in the folder is not copied twice.

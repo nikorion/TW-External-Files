@@ -1,0 +1,13 @@
+title: $:/nikorion/language/en-GB/Playground/
+
+Title: !! Playground
+Intro: Drop an image, a PDF or a font onto this wiki. Above the size threshold, the file is written to `wiki/files/` and the import dialog offers a tiddler pointing to it; below, it is embedded as usual. Open an embedded image and use the //move to files folder// button of its toolbar to write it out.
+Status: Server
+Available: runs External Files
+Unavailable: does not run External Files (restart `pnpm dev`)
+Threshold: Size threshold
+Limit: Size limit
+Collision: Name collision
+ExternalHeading: !!! Tiddlers pointing to a file
+EmbeddedHeading: !!! Binary tiddlers still embedded
+None: //None.//
