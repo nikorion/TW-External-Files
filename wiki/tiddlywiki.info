@@ -1,8 +1,6 @@
 {
   "description": "TW-External-Files development wiki",
   "plugins": [
-    "tiddlywiki/filesystem",
-    "tiddlywiki/tiddlyweb",
     "nikorion/detect-language",
     "nikorion/external-files",
     "nikorion/dev-lingo",
