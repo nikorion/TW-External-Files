@@ -1,39 +1,39 @@
 title: $:/plugins/nikorion/external-files/language/fr-FR/readme
 type: text/vnd.tiddlywiki
 
-Garde les images, PDF, polices et autres fichiers binaires //à côté// d'un wiki servi par Node.js plutôt que //dedans//. Un fichier glissé ou importé est écrit dans le dossier `files` du wiki, et le wiki n'en garde qu'un petit tiddler qui pointe vers lui. Le wiki reste léger : le navigateur ne reçoit plus tous les fichiers encodés dans la page à chaque chargement.
+Garde les images, PDF, polices et autres fichiers binaires //à côté// d’un wiki servi par Node.js plutôt que //dedans//. Un fichier glissé ou importé est écrit dans le dossier `files` du wiki, et le wiki n’en garde qu’un petit tiddler qui pointe vers lui. Le wiki reste léger : le navigateur ne reçoit plus tous les fichiers encodés dans la page à chaque chargement.
 
-! Ce qu'il fait
+! Ce qu’il fait
 
-Quand vous glissez un fichier binaire sur le wiki, ou que vous le choisissez avec le bouton d'import :
+Quand vous glissez un fichier binaire sur le wiki, ou que vous le choisissez avec le bouton d’import :
 
-# le fichier est envoyé tel quel au serveur, qui l'écrit dans le dossier `files` du wiki (créé au besoin) ;
-# la fenêtre d'import propose ensuite un tiddler au nom du fichier, avec son type et un champ `_canonical_uri` comme `files/ma%20photo.png`, sans contenu ;
-# l'image, le PDF ou la police s'affiche depuis le fichier, comme tout fichier externe dans TiddlyWiki.
+# le fichier est envoyé tel quel au serveur, qui l’écrit dans le dossier `files` du wiki (créé au besoin) ;
+# la fenêtre d’import propose ensuite un tiddler au nom du fichier, avec son type et un champ `_canonical_uri` comme `files/ma%20photo.png`, sans contenu ;
+# l’image, le PDF ou la police s’affiche depuis le fichier, comme tout fichier externe dans TiddlyWiki.
 
-Le fichier n'est jamais lu dans le wiki d'abord : rien ne reste dans le dossier `tiddlers`.
+Le fichier n’est jamais lu dans le wiki d’abord : rien ne reste dans le dossier `tiddlers`.
 
-Les petits fichiers (moins de 32 Kio par défaut) et les fichiers texte (images SVG, JSON…) restent intégrés comme d'habitude.
+Les petits fichiers (moins de 32 Kio par défaut) et les fichiers texte (images SVG, JSON…) restent intégrés comme d’habitude.
 
-Si le fichier ne peut pas être écrit (trop gros, serveur injoignable…), une notification en donne la raison et le fichier est importé dans le wiki comme d'habitude.
+Si le fichier ne peut pas être écrit (trop gros, serveur injoignable…), une notification en donne la raison et le fichier est importé dans le wiki comme d’habitude.
 
 ! Sortir un fichier existant
 
-Un tiddler binaire déjà présent dans le wiki affiche un bouton //sortir ce fichier// dans sa barre d'outils : son contenu est écrit dans le dossier `files`, et le tiddler garde son titre et ses champs mais perd son contenu, remplacé par un lien vers le fichier. Les liens et transclusions vers lui marchent toujours. Le bouton n'apparaît que sur un wiki servi par un serveur Node.js qui fait tourner le plugin.
+Un tiddler binaire déjà présent dans le wiki affiche un bouton //sortir ce fichier// dans sa barre d’outils : son contenu est écrit dans le dossier `files`, et le tiddler garde son titre et ses champs mais perd son contenu, remplacé par un lien vers le fichier. Les liens et transclusions vers lui marchent toujours. Le bouton n’apparaît que sur un wiki servi par un serveur Node.js qui fait tourner le plugin.
 
 ! Réglages
 
-//Panneau de contrôle → Réglages → External Files// :
+//Panneau de contrôle → Réglages → External Files// :
 
-* la taille minimale d'un fichier à sortir ;
-* la taille maximale acceptée par le serveur (100 Mio par défaut) ;
-* les types concernés (par défaut tous les types binaires : images, sons, vidéos, polices, PDF et autres documents) ;
-* que faire quand un //autre// fichier du même nom existe déjà : renommer le nouveau (`photo-2.png`, par défaut) ou remplacer l'ancien. Un fichier //identique// n'est jamais copié deux fois : celui qui existe est repris.
+* la taille minimale d’un fichier à sortir ;
+* la taille maximale acceptée par le serveur (100 Mio par défaut) ;
+* les types concernés (par défaut tous les types binaires : images, sons, vidéos, polices, PDF et autres documents) ;
+* que faire quand un //autre// fichier du même nom existe déjà : renommer le nouveau (`photo-2.png`, par défaut) ou remplacer l’ancien. Un fichier //identique// n’est jamais copié deux fois : celui qui existe est repris.
 
 ! Bon à savoir
 
-* Seulement sur un wiki servi par Node.js (`tiddlywiki --listen`). Après l'installation du plugin, redémarrez le serveur : d'ici là, les fichiers sont importés comme d'habitude.
-* Sauvegardez le dossier `files` avec le wiki : les fichiers ne sont plus dans les tiddlers.
-* Les liens sont relatifs (`files/…`) : une copie mono-fichier du wiki affiche les fichiers si un dossier `files` se trouve à côté du fichier HTML.
-* Supprimer le tiddler ne supprime pas le fichier, et annuler la fenêtre d'import laisse le fichier dans le dossier.
-* Écrire dans le dossier `files` demande le même droit qu'écrire des tiddlers. Les noms de fichier sont nettoyés (pas de dossier, aucun caractère ni nom refusé par Windows).
+* Seulement sur un wiki servi par Node.js (`tiddlywiki --listen`). Après l’installation du plugin, redémarrez le serveur : d’ici là, les fichiers sont importés comme d’habitude.
+* Sauvegardez le dossier `files` avec le wiki : les fichiers ne sont plus dans les tiddlers.
+* Les liens sont relatifs (`files/…`) : une copie mono-fichier du wiki affiche les fichiers si un dossier `files` se trouve à côté du fichier HTML.
+* Supprimer le tiddler ne supprime pas le fichier, et annuler la fenêtre d’import laisse le fichier dans le dossier.
+* Écrire dans le dossier `files` demande le même droit qu’écrire des tiddlers. Les noms de fichier sont nettoyés (pas de dossier, aucun caractère ni nom refusé par Windows).

@@ -1,9 +1,9 @@
 title: $:/plugins/nikorion/external-files/language/fr-FR/
 
 Buttons/Externalise/Caption: sortir ce fichier
-Buttons/Externalise/Hint: Écrire le contenu de ce tiddler dans le dossier files du wiki, et ne garder qu'un lien vers lui
-Notifications/Failed: ''External Files'' : impossible d'écrire //<$text text=<<nk-file-name>>/>// dans le dossier files.
-Notifications/Embedded: Le fichier a été importé dans le wiki comme d'habitude, à la place.
-Notifications/Done: ''External Files'' : contenu écrit dans <code>files/<$text text=<<nk-file-name>>/></code>.
-Notifications/Reused: Le même fichier s'y trouvait déjà : il est repris tel quel.
+Buttons/Externalise/Hint: Écrire le contenu de ce tiddler dans le dossier files du wiki, et ne garder qu’un lien vers lui
+Notifications/Failed: ''External Files'' : impossible d’écrire //<$text text=<<nk-file-name>>/>// dans le dossier files.
+Notifications/Embedded: Le fichier a été importé dans le wiki comme d’habitude, à la place.
+Notifications/Done: ''External Files'' : contenu écrit dans <code>files/<$text text=<<nk-file-name>>/></code>.
+Notifications/Reused: Le même fichier s’y trouvait déjà : il est repris tel quel.
 Notifications/Overwritten: Un fichier du même nom a été remplacé.
