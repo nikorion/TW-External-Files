@@ -54,7 +54,7 @@
   --police-code: "Cascadia Code", "JetBrains Mono", "Fira Code", ui-monospace, "SF Mono", Consolas, "Liberation Mono", monospace;
 
   --mesure: 33.3em; /* en em : suit la taille du texte ; <= 80 caractères sur les lignes les plus denses (WCAG 1.4.8 AAA, mesuré) */
-  --mesure-large: 54em; /* tableaux et blocs de code : plus large que le texte courant (ne s'applique qu'à eux, jamais au texte) */
+  --mesure-large: 54em; /* plafond de la liste « Sources » seulement : tableaux et code vont jusqu'à la marge droite de la page */
   --sommaire-largeur: 18rem; /* même largeur masquable (panneau superposé) ou non (posé en marge) */
   --rayon: 0.75rem;
   --rayon-petit: 0.4rem;
@@ -983,7 +983,7 @@
 <span class="hljs-commande">pnpm</span> lint     <span class="hljs-comment"># ESLint on src/external-files/modules/</span>
 <span class="hljs-commande">pnpm</span> build    <span class="hljs-comment"># dist/TW-External-Files-Plugin.json and the demo in docs/</span></code></pre>
 </div>
-<p><code>pnpm build</code> needs the <code>nikorion/external-files</code> symlink in <code>TIDDLYWIKI_PLUGIN_PATH</code> (<code>pnpm dev</code> does without). The dev wiki writes its files to <code>wiki/files/</code>, which git ignores. Its Playground shows whether the server runs the plugin, the current settings, the tiddlers that point to a file and the binary tiddlers still embedded.</p>
+<p><code>pnpm build</code> needs the <code>nikorion/external-files</code> symlink in <code>TIDDLYWIKI_PLUGIN_PATH</code> (<code>pnpm dev</code> does without). The dev wiki writes its files to <code>wiki/files/</code>, which git ignores. Its Demo page shows whether the server runs the plugin, the current settings, the tiddlers that point to a file and the binary tiddlers still embedded.</p>
 <p>The published demo is a single-file wiki: the plugin is installed there but stays inactive, as on any wiki not served by Node.js.</p>
 <h2 id="en-source-layout">Source layout<a class="ancre" href="#en-source-layout"><span class="visuellement-cache">Link to section « Source layout »</span><span aria-hidden="true">#</span></a></h2>
 <div class="tableau" tabindex="0" role="group" aria-labelledby="en-tableau-titre-1">
@@ -1056,7 +1056,7 @@
 </div>
 <footer class="pied" aria-label="English">
 <div class="grille">
-<p>Page generated from <code>README.md</code> · <time datetime="2026-12-03">December 3, 2026</time> · <a href="#en-contenu">Back to top</a></p>
+<p>Page generated from <code>README.md</code> · <time datetime="2026-12-23">December 23, 2026</time> · <a href="#en-contenu">Back to top</a></p>
 <ul class="normes" aria-label="Standards and conventions followed"><li class="norme" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5a1.8 1.8 0 1 0 0-.01M5 8.5l7 1.5 7-1.5M12 10v4.5M9 20l3-5.5 3 5.5"></path></svg><span class="norme-libelle">WCAG 2.2 AA: no violation detected by axe-core (automated check, not exhaustive)</span></li><li class="norme" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 5l-4 14"></path></svg><span class="norme-libelle">Valid HTML: html-validate, recommended rules, 0 errors</span></li><li class="norme" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8.8a15 15 0 0 1 4-2.6M22 8.8a15 15 0 0 0-8-3.7M5 12.9a10 10 0 0 1 3.5-2M19 12.9a10 10 0 0 0-3.5-2M8.5 16.4a5 5 0 0 1 7 0M12 20h.01M3 3l18 18"></path></svg><span class="norme-libelle">Offline, no trackers: system fonts, no external script or stylesheet</span></li><li class="norme" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zM6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"></path></svg><span class="norme-libelle">Full keyboard support: skip link, contents (Alt+S, arrows), every control reachable</span></li><li class="norme" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM10 9v6M14 9v6"></path></svg><span class="norme-libelle">Reduced motion honoured: animations off when the system asks for it</span></li></ul>
 </div>
 </footer></div>

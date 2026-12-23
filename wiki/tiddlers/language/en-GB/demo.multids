@@ -1,10 +1,10 @@
-title: $:/nikorion/language/en-GB/Playground/
+title: $:/nikorion/language/en-GB/Demo/
 
-Title: !! Playground
+Title: !! Demo
 Intro: Drop an image, a PDF or a font onto this wiki. Above the size threshold, the file is written to `wiki/files/` and the import dialog offers a tiddler pointing to it; below, it is embedded as usual. Open an embedded image and use the //move to files folder// button of its toolbar to write it out.
 Status: Server
 Available: runs External Files
-Unavailable: does not run External Files (restart `pnpm dev`)
+Unavailable: does not run External Files (it needs a wiki served by Node.js)
 Threshold: Size threshold
 Limit: Size limit
 Collision: Name collision

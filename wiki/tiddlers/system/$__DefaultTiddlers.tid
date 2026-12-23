@@ -5,4 +5,4 @@ modifier: nikorion
 title: $:/DefaultTiddlers
 type: text/vnd.tiddlywiki
 
-$:/plugins/nikorion/external-files [[Playground]is[tiddler]]
+$:/plugins/nikorion/external-files Demo

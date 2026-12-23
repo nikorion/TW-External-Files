@@ -24,7 +24,7 @@ pnpm lint     # ESLint on src/external-files/modules/
 pnpm build    # dist/TW-External-Files-Plugin.json and the demo in docs/
 ```
 
-`pnpm build` needs the `nikorion/external-files` symlink in `TIDDLYWIKI_PLUGIN_PATH` (`pnpm dev` does without). The dev wiki writes its files to `wiki/files/`, which git ignores. Its Playground shows whether the server runs the plugin, the current settings, the tiddlers that point to a file and the binary tiddlers still embedded.
+`pnpm build` needs the `nikorion/external-files` symlink in `TIDDLYWIKI_PLUGIN_PATH` (`pnpm dev` does without). The dev wiki writes its files to `wiki/files/`, which git ignores. Its Demo page shows whether the server runs the plugin, the current settings, the tiddlers that point to a file and the binary tiddlers still embedded.
 
 The published demo is a single-file wiki: the plugin is installed there but stays inactive, as on any wiki not served by Node.js.
 
