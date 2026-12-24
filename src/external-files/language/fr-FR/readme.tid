@@ -23,7 +23,7 @@ Un tiddler binaire déjà présent dans le wiki affiche un bouton //sortir ce fi
 
 ! Réglages
 
-//Panneau de contrôle → Réglages → External Files// :
+//Panneau de contrôle → Paramétrage → External Files// :
 
 * la taille minimale d’un fichier à sortir ;
 * la taille maximale acceptée par le serveur (100 Mio par défaut) ;
