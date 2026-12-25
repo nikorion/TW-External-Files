@@ -15,7 +15,7 @@ Le fichier n’est jamais lu dans le wiki d’abord : rien ne reste dans le dos
 
 Les petits fichiers (moins de 32 Kio par défaut) et les fichiers texte (images SVG, JSON…) restent intégrés comme d’habitude.
 
-Les fichiers de police sont laissés de côté : un wiki ne peut utiliser une police qu’à travers une feuille de style. Convertissez-les d’abord avec [[Font Manager|https://nikorion.github.io/TW-Font-Manager/]], qui donne un tiddler à glisser dans votre wiki.
+Une police WOFF ou WOFF2, quelle que soit sa taille, est écrite elle aussi dans le dossier `files`, et la fenêtre d’import propose une feuille de style, `$:/fonts/<nom>`, qui la déclare : la police est utilisable aussitôt, avec `font-family: "<nom>"`. Les fichiers TTF et OTF, bien plus lourds, sont laissés de côté : convertissez-les d’abord avec [[Font Manager|https://nikorion.github.io/TW-Font-Manager/]], qui donne un tiddler de police à glisser dans votre wiki.
 
 Si le fichier ne peut pas être écrit (trop gros, serveur injoignable…), une notification en donne la raison et le fichier est importé dans le wiki comme d’habitude.
 
@@ -29,7 +29,7 @@ Un tiddler binaire déjà présent dans le wiki affiche un bouton //sortir ce fi
 
 * la taille minimale d’un fichier à sortir ;
 * la taille maximale acceptée par le serveur (100 Mio par défaut) ;
-* les types concernés (par défaut tous les types binaires sauf les polices : images, sons, vidéos, PDF et autres documents) ;
+* les types concernés (par défaut les images, sons, vidéos, polices WOFF et WOFF2, PDF et autres documents) ;
 * que faire quand un //autre// fichier du même nom existe déjà : renommer le nouveau (`photo-2.png`, par défaut) ou remplacer l’ancien. Un fichier //identique// n’est jamais copié deux fois : celui qui existe est repris.
 
 ! Bon à savoir

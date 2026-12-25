@@ -17,7 +17,7 @@ the server route and by the browser side, so that both agree.
 	const FALLBACK = {
 		"min-size": 32,
 		"max-size": 100,
-		"types": "image/ audio/ video/ application/",
+		"types": "image/ audio/ video/ font/woff font/woff2 application/",
 		"collision": "rename"
 	};
 

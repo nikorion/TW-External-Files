@@ -137,6 +137,27 @@ Browser side of External Files:
 	}
 
 	/*
+	Fields of the stylesheet that makes a font file usable by the wiki. A mere
+	pointer to the file (_canonical_uri) would declare no font. Same title and
+	tag as the tiddlers of the Font Manager online tool.
+	*/
+	function fontStylesheet(fileName, uri) {
+		const family = fileName.replace(/\.[^.]+$/, "").replace(/_+/g, " ").replace(/[\\/'"{}]+/g, "").trim() || "Untitled font";
+		return {
+			title: "$:/fonts/" + family,
+			type: "text/css",
+			tags: "$:/tags/Stylesheet",
+			"font-family": family,
+			text: "@font-face {\n" +
+				"\tfont-family: \"" + family + "\";\n" +
+				"\tfont-weight: normal;\n" +
+				"\tfont-style: normal;\n" +
+				"\tsrc: url(\"" + uri + "\");\n" +
+				"}\n"
+		};
+	}
+
+	/*
 	Hook th-importing-file: called for each file dropped or chosen with the
 	import button, before it is read. Returning true means "handled": the core
 	then waits for info.callback instead of reading the file itself.
@@ -150,13 +171,16 @@ Browser side of External Files:
 			return info;
 		}
 		const config = utils.getConfig($tw.wiki);
-		// A font only works from a stylesheet with an @font-face rule: neither a
-		// file next to the wiki nor an embedded binary gives one. Say where to get it.
-		if (/^font\//i.test(info.type) && !utils.typeMatches(info.type, config.types)) {
-			notify(NOTIFICATION_FONT, {"nk-file-name": info.file.name || ""});
+		const isFont = /^font\//i.test(info.type);
+		if (!utils.typeMatches(info.type, config.types)) {
+			// Embedded as it is, a font would be of no use: say where to convert it
+			if (isFont) {
+				notify(NOTIFICATION_FONT, {"nk-file-name": info.file.name || ""});
+			}
 			return info;
 		}
-		if (!utils.typeMatches(info.type, config.types) || info.file.size < config.minSize) {
+		// The size threshold does not apply to fonts, for the same reason
+		if (!isFont && info.file.size < config.minSize) {
 			return info;
 		}
 		const name = utils.sanitiseFileName(utils.ensureExtension(info.file.name || "file", info.type));
@@ -170,7 +194,7 @@ Browser side of External Files:
 				$tw.wiki.readFileContent(info.file, info.type, info.isBinary, undefined, info.callback);
 				return;
 			}
-			info.callback([{
+			info.callback([isFont ? fontStylesheet(info.file.name || result.name, result.uri) : {
 				title: result.name,
 				type: info.type,
 				_canonical_uri: result.uri
