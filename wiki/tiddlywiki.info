@@ -7,7 +7,6 @@
     "nikorion/palettes",
     "nikorion/fonts",
     "nikorion/dev-lingo",
-    "nikorion/plugin-info-tree",
     "nikorion/scroll-layout"
   ],
   "themes": [
