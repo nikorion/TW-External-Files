@@ -1,7 +1,7 @@
 title: $:/plugins/nikorion/external-files/language/en-GB/readme
 type: text/vnd.tiddlywiki
 
-Keeps images, PDFs, fonts and other binary files //next to// a wiki served by Node.js instead of //inside// it. A dropped or imported file is written to the `files` folder of the wiki, and the wiki only keeps a small tiddler that points to it. The wiki stays light: the browser no longer receives every file encoded in the page at each load.
+Keeps images, PDFs, sounds and other binary files //next to// a wiki served by Node.js instead of //inside// it. A dropped or imported file is written to the `files` folder of the wiki, and the wiki only keeps a small tiddler that points to it. The wiki stays light: the browser no longer receives every file encoded in the page at each load.
 
 ! What it does
 
@@ -9,11 +9,13 @@ When you drop a binary file onto the wiki, or choose one with the import button:
 
 # the file is sent as is to the server, which writes it to the `files` folder of the wiki (created if needed);
 # the import dialog then offers a tiddler named after the file, with its type and a `_canonical_uri` field such as `files/my%20photo.png`, and no content;
-# the image, PDF or font is displayed from the file, as with any external file in TiddlyWiki.
+# the image or PDF is displayed from the file, as with any external file in TiddlyWiki.
 
 The file is never read into the wiki first: nothing is left behind in the `tiddlers` folder.
 
 Small files (below 32 KiB by default) and text files (SVG images, JSON…) stay embedded as usual.
+
+Font files are left out: a wiki can only use a font through a stylesheet. Convert them first with [[Font Manager|https://nikorion.github.io/TW-Font-Manager/]], which gives a tiddler to drag onto your wiki.
 
 If the file cannot be written (too large, server unreachable…), a notification says why and the file is imported into the wiki as usual.
 
@@ -27,7 +29,7 @@ A binary tiddler already in the wiki shows a //move to files folder// button in 
 
 * the minimum size of a file to write out;
 * the maximum size the server accepts (100 MiB by default);
-* the types concerned (by default every binary type: images, sounds, videos, fonts, PDF and other documents);
+* the types concerned (by default every binary type except fonts: images, sounds, videos, PDF and other documents);
 * what to do when a //different// file of the same name already exists: rename the new one (`photo-2.png`, by default) or replace the old one. An //identical// file is never copied twice: the existing one is used.
 
 ! Good to know

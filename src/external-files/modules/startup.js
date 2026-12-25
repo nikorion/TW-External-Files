@@ -26,6 +26,7 @@ Browser side of External Files:
 
 	const AVAILABLE_TIDDLER = "$:/temp/nikorion/external-files/available",
 		NOTIFICATION_FAILED = "$:/plugins/nikorion/external-files/notifications/failed",
+		NOTIFICATION_FONT = "$:/plugins/nikorion/external-files/notifications/font",
 		NOTIFICATION_DONE = "$:/plugins/nikorion/external-files/notifications/done",
 		EXTERNALISE_MESSAGE = "nk-external-files-externalise",
 		// Error codes with their own message (language/*/errors.multids)
@@ -149,6 +150,12 @@ Browser side of External Files:
 			return info;
 		}
 		const config = utils.getConfig($tw.wiki);
+		// A font only works from a stylesheet with an @font-face rule: neither a
+		// file next to the wiki nor an embedded binary gives one. Say where to get it.
+		if (/^font\//i.test(info.type) && !utils.typeMatches(info.type, config.types)) {
+			notify(NOTIFICATION_FONT, {"nk-file-name": info.file.name || ""});
+			return info;
+		}
 		if (!utils.typeMatches(info.type, config.types) || info.file.size < config.minSize) {
 			return info;
 		}

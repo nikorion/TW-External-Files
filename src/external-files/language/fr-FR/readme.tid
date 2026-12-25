@@ -1,7 +1,7 @@
 title: $:/plugins/nikorion/external-files/language/fr-FR/readme
 type: text/vnd.tiddlywiki
 
-Garde les images, PDF, polices et autres fichiers binaires //à côté// d’un wiki servi par Node.js plutôt que //dedans//. Un fichier glissé ou importé est écrit dans le dossier `files` du wiki, et le wiki n’en garde qu’un petit tiddler qui pointe vers lui. Le wiki reste léger : le navigateur ne reçoit plus tous les fichiers encodés dans la page à chaque chargement.
+Garde les images, PDF, sons et autres fichiers binaires //à côté// d’un wiki servi par Node.js plutôt que //dedans//. Un fichier glissé ou importé est écrit dans le dossier `files` du wiki, et le wiki n’en garde qu’un petit tiddler qui pointe vers lui. Le wiki reste léger : le navigateur ne reçoit plus tous les fichiers encodés dans la page à chaque chargement.
 
 ! Ce qu’il fait
 
@@ -9,11 +9,13 @@ Quand vous glissez un fichier binaire sur le wiki, ou que vous le choisissez ave
 
 # le fichier est envoyé tel quel au serveur, qui l’écrit dans le dossier `files` du wiki (créé au besoin) ;
 # la fenêtre d’import propose ensuite un tiddler au nom du fichier, avec son type et un champ `_canonical_uri` comme `files/ma%20photo.png`, sans contenu ;
-# l’image, le PDF ou la police s’affiche depuis le fichier, comme tout fichier externe dans TiddlyWiki.
+# l’image ou le PDF s’affiche depuis le fichier, comme tout fichier externe dans TiddlyWiki.
 
 Le fichier n’est jamais lu dans le wiki d’abord : rien ne reste dans le dossier `tiddlers`.
 
 Les petits fichiers (moins de 32 Kio par défaut) et les fichiers texte (images SVG, JSON…) restent intégrés comme d’habitude.
+
+Les fichiers de police sont laissés de côté : un wiki ne peut utiliser une police qu’à travers une feuille de style. Convertissez-les d’abord avec [[Font Manager|https://nikorion.github.io/TW-Font-Manager/]], qui donne un tiddler à glisser dans votre wiki.
 
 Si le fichier ne peut pas être écrit (trop gros, serveur injoignable…), une notification en donne la raison et le fichier est importé dans le wiki comme d’habitude.
 
@@ -27,7 +29,7 @@ Un tiddler binaire déjà présent dans le wiki affiche un bouton //sortir ce fi
 
 * la taille minimale d’un fichier à sortir ;
 * la taille maximale acceptée par le serveur (100 Mio par défaut) ;
-* les types concernés (par défaut tous les types binaires : images, sons, vidéos, polices, PDF et autres documents) ;
+* les types concernés (par défaut tous les types binaires sauf les polices : images, sons, vidéos, PDF et autres documents) ;
 * que faire quand un //autre// fichier du même nom existe déjà : renommer le nouveau (`photo-2.png`, par défaut) ou remplacer l’ancien. Un fichier //identique// n’est jamais copié deux fois : celui qui existe est repris.
 
 ! Bon à savoir

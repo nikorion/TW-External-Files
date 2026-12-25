@@ -5,7 +5,7 @@
 ![Statut](https://img.shields.io/badge/statut-exp%C3%A9rimental-orange)
 ![TiddlyWiki](https://img.shields.io/badge/TiddlyWiki-%E2%89%A55.3.0-blue)
 
-Source du plugin [TiddlyWiki](https://tiddlywiki.com) `$:/plugins/nikorion/external-files` (External Files). Sur un wiki servi par Node.js, un fichier binaire glissé ou importé (image, PDF, police…) est écrit dans le dossier `files` du wiki, et le wiki n'en garde qu'un petit tiddler qui pointe vers lui (`_canonical_uri`). La page envoyée au navigateur ne transporte plus tous les fichiers encodés en base64.
+Source du plugin [TiddlyWiki](https://tiddlywiki.com) `$:/plugins/nikorion/external-files` (External Files). Sur un wiki servi par Node.js, un fichier binaire glissé ou importé (image, PDF, son…) est écrit dans le dossier `files` du wiki, et le wiki n'en garde qu'un petit tiddler qui pointe vers lui (`_canonical_uri`). La page envoyée au navigateur ne transporte plus tous les fichiers encodés en base64.
 
 Ce README s'adresse à qui veut modifier le plugin. Le mode d'emploi se trouve dans le readme du plugin lui-même (`src/external-files/language/<lang>/readme.tid`).
 

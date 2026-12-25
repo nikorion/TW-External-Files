@@ -1,0 +1,7 @@
+title: $:/plugins/nikorion/external-files/notifications/font
+
+\import [[$:/plugins/nikorion/external-files/language/lingo]]
+\whitespace trim
+<!-- Variable set by modules/startup.js: nk-file-name. -->
+<p><<external-files-lingo Notifications/Font>></p>
+<p><<external-files-lingo Notifications/FontAdvice>></p>
