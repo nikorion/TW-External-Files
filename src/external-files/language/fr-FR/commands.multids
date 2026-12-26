@@ -1,0 +1,17 @@
+title: $:/plugins/nikorion/external-files/language/fr-FR/Commands/
+
+NoWiki: External Files : cette commande demande un dossier de wiki.
+NoListen: External Files : lancez cette commande seule, puis démarrez le serveur.
+ServerRunning: External Files : un serveur tourne pour ce wiki. Arrêtez-le d’abord, ou ajoutez le mot force si vous êtes sûr qu’il est arrêté.
+Out/DryRun: External Files (essai, rien n’est écrit) : $count$ fichier(s) à sortir, $size$ Mio.
+Out/Done: ✅ External Files : $count$ fichier(s) sortis dans le dossier files, $size$ Mio. Sauvegardez désormais ce dossier avec le wiki.
+In/DryRun: External Files (essai, rien n’est écrit) : $count$ fichier(s) à remettre, $size$ Mio.
+In/Done: ✅ External Files : $count$ fichier(s) remis dans les tiddlers, $size$ Mio. Le dossier files n’a pas été modifié.
+Skipped: ℹ️ Laissés de côté, car leur fichier contient plusieurs tiddlers ou se trouve hors de ce wiki ($count$) :\n  $titles$
+Failed: ⚠️ Échecs, laissés tels quels ($count$) :\n  $titles$
+Export/Embedded: ✅ External Files : $output$ ($size$ Mio), avec $count$ fichier(s) du dossier files à l’intérieur.
+Export/Separate: ✅ External Files : $output$ ($size$ Mio). Gardez le dossier files à côté.
+Export/LeftOver: ⚠️ Ces tiddlers pointent directement vers le dossier files, sans tiddler pour le fichier ; ces liens ne sont pas intégrés ($count$) :\n  $titles$
+Export/Missing: ⚠️ Fichiers introuvables dans le dossier files ($count$) :\n  $titles$
+Export/BadMode: External Files : mode inconnu « $mode$ » (embed ou separate).
+Export/BadTemplate: External Files : modèle introuvable : $template$

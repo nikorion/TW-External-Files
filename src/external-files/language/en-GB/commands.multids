@@ -1,0 +1,17 @@
+title: $:/plugins/nikorion/external-files/language/en-GB/Commands/
+
+NoWiki: External Files: this command needs a wiki folder.
+NoListen: External Files: run this command on its own, then start the server.
+ServerRunning: External Files: a server is running for this wiki. Stop it first, or add the word force if you are sure that it is stopped.
+Out/DryRun: External Files (dry run, nothing written): $count$ file(s) to move out, $size$ MiB.
+Out/Done: ✅ External Files: $count$ file(s) moved to the files folder, $size$ MiB. From now on, back up that folder with the wiki.
+In/DryRun: External Files (dry run, nothing written): $count$ file(s) to embed again, $size$ MiB.
+In/Done: ✅ External Files: $count$ file(s) embedded again, $size$ MiB. The files folder has been left as it was.
+Skipped: ℹ️ Left alone, because their file holds several tiddlers or lies outside this wiki ($count$):\n  $titles$
+Failed: ⚠️ Failed, and left as they were ($count$):\n  $titles$
+Export/Embedded: ✅ External Files: $output$ ($size$ MiB), with $count$ file(s) of the files folder inside.
+Export/Separate: ✅ External Files: $output$ ($size$ MiB). Keep the files folder next to it.
+Export/LeftOver: ⚠️ These tiddlers link straight to the files folder, without a tiddler for the file; those links are not embedded ($count$):\n  $titles$
+Export/Missing: ⚠️ Files not found in the files folder ($count$):\n  $titles$
+Export/BadMode: External Files: unknown mode "$mode$" (embed or separate).
+Export/BadTemplate: External Files: template not found: $template$

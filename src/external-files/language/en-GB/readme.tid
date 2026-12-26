@@ -23,6 +23,40 @@ If the file cannot be written (too large, server unreachable…), a notification
 
 A binary tiddler already in the wiki shows a //move to files folder// button in its toolbar: its content is written to the `files` folder, and the tiddler keeps its title and fields but loses its content, replaced by a link to the file. Links and transclusions to it keep working. The button only appears on a wiki served by a Node.js server running the plugin.
 
+! Moving everything at once
+
+Three commands work on a whole wiki, from a terminal. In the examples, `mywiki` is the folder of the wiki. Back up the wiki, and stop its server first: the first two commands refuse to run while it is on.
+
+!! Move all the files out
+
+```
+tiddlywiki mywiki --external-files-out dry-run
+tiddlywiki mywiki --external-files-out
+```
+
+The first line only lists what would move. The second does it, with the settings below (minimum size, types). Titles, fields and dates stay as they are, so links keep working. Each copy is checked before the original is removed. Fonts are left where they are.
+
+!! Bring them back
+
+```
+tiddlywiki mywiki --external-files-in
+```
+
+Embeds the files again, for instance before removing the plugin. The `files` folder is not emptied: check the wiki, then delete it yourself if nothing else uses it.
+
+Both commands accept a filter, to handle only some tiddlers: `--external-files-out "[tag[Holidays]]"`.
+
+!! Export a standalone HTML file
+
+```
+tiddlywiki mywiki --external-files-export mywiki.html
+tiddlywiki mywiki --external-files-export mywiki.html separate
+```
+
+The first line puts the files inside the HTML file, which can then be moved or sent alone. The second keeps the HTML file light and copies the `files` folder next to it: the two must stay together. The result goes to the `output` folder of the wiki. The wiki itself does not change, and its server can keep running.
+
+The command reports missing files, and tiddlers that link straight to a file (`[img[files/photo.png]]`): those links are not embedded.
+
 ! Settings
 
 //Control Panel → Settings → External Files//:
@@ -36,6 +70,6 @@ A binary tiddler already in the wiki shows a //move to files folder// button in 
 
 * Only on a wiki served by Node.js (`tiddlywiki --listen`). After installing the plugin, restart the server: until then, files are imported as usual.
 * Back up the `files` folder with the wiki: the files are no longer in the tiddlers.
-* The links are relative (`files/…`): a single-file copy of the wiki shows the files if a `files` folder lies next to the HTML file.
+* The links are relative (`files/…`): a single-file copy made with the usual save or build commands shows the files only if the `files` folder lies next to it. `--external-files-export` avoids that.
 * Deleting the tiddler does not delete the file, and cancelling the import dialog leaves the file in the folder.
 * Writing to the `files` folder needs the same right as writing tiddlers. File names are cleaned up (no folder, no character or name refused by Windows).

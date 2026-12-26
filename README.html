@@ -973,8 +973,14 @@
 <main id="en-contenu" tabindex="-1" aria-label="English">
 <article class="prose">
 <h2 id="en-installation">Installation<a class="ancre" href="#en-installation"><span class="visuellement-cache">Link to section « Installation »</span><span aria-hidden="true">#</span></a></h2>
-<p>Not published yet: no GitHub repository, demo or entry in the nikorion plugin library so far.</p>
-<p>For a local wiki: build the plugin (<code>pnpm build</code>, below), drag <code>dist/TW-External-Files-Plugin.json</code> onto the wiki, save, then <strong>restart the Node.js server</strong>. The upload route only exists on the server once the plugin is loaded there. Declared for TiddlyWiki ≥ 5.3.0; only 5.4.1 has been tested.</p>
+<p><strong>Live demo</strong>: <a href="https://nikorion.github.io/TW-External-Files/" class="externe avec-fin" rel="noopener"><span class="mot-fin">nikorion.github.io/TW-External-Files</span></a>, to read the documentation and see the settings. The demo is a single-file wiki, where the plugin stays inactive.</p>
+<p><strong>From the nikorion plugin library</strong> (TiddlyWiki then offers each new version as an update):</p>
+<ol>
+<li>On <a href="https://nikorion.github.io/TW-Plugin-Library/" class="externe avec-fin" rel="noopener"><span class="mot-fin">nikorion.github.io/TW-Plugin-Library</span></a>, drag the <strong>nikorion plugin library</strong> button onto your wiki (once per wiki).</li>
+<li>Open <em>Control Panel → Plugins → Get more plugins → Open plugin library</em>, choose the nikorion tab and install <strong>External Files</strong>.</li>
+</ol>
+<p><strong>By hand</strong>: download <a href="https://nikorion.github.io/TW-External-Files/TW-External-Files-Plugin.json" class="externe" rel="noopener"><code>TW-External-Files-Plugin.json</code></a> and drag it onto your wiki.</p>
+<p>In both cases, save, then <strong>restart the Node.js server</strong>: the upload route and the commands only exist once the server has loaded the plugin. Declared for TiddlyWiki 5.3.0 or later; only 5.4.1 has been tested.</p>
 <h2 id="en-getting-started">Getting started<a class="ancre" href="#en-getting-started"><span class="visuellement-cache">Link to section « Getting started »</span><span aria-hidden="true">#</span></a></h2>
 <div class="code" role="group" aria-labelledby="en-code-1-l">
 <div class="code-tete"><span class="code-gauche" id="en-code-1-l"><span class="code-langue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-5-6-5M12 19h8"></path></svg>Bash</span></span><button type="button" class="copier" id="en-code-1-b" data-copier="" hidden aria-labelledby="en-code-1-b code-1-l"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h10a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V11a2 2 0 0 1 2-2zM5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copier-texte">Copy</span></button></div>
@@ -1013,20 +1019,36 @@
 <td data-cell="3-1">settings and file-name rules, shared by both sides</td>
 </tr>
 <tr>
-<td data-cell="4-0"><code>buttons/externalise.tid</code></td>
-<td data-cell="4-1">the toolbar button</td>
+<td data-cell="4-0"><code>modules/commands/</code></td>
+<td data-cell="4-1">commands <code>--external-files-out</code>, <code>--external-files-in</code>, <code>--external-files-export</code></td>
 </tr>
 <tr>
-<td data-cell="5-0"><code>notifications/</code></td>
-<td data-cell="5-1">failure and success notifications</td>
+<td data-cell="5-0"><code>modules/move.js</code></td>
+<td data-cell="5-1">what the first two commands share: options, safe rewriting of a tiddler file</td>
 </tr>
 <tr>
-<td data-cell="6-0"><code>settings.tid</code>, <code>default-config.multids</code></td>
-<td data-cell="6-1">settings tab and default values</td>
+<td data-cell="6-0"><code>modules/node-files.js</code></td>
+<td data-cell="6-1">the <code>files</code> folder on disk, shared by the route and the commands</td>
 </tr>
 <tr>
-<td data-cell="7-0"><code>language/</code></td>
-<td data-cell="7-1">strings (<code>lingo.tid</code>), readme, history and licence per language</td>
+<td data-cell="7-0"><code>modules/server-mark.js</code></td>
+<td data-cell="7-1">notes that a server is running for the wiki</td>
+</tr>
+<tr>
+<td data-cell="8-0"><code>buttons/externalise.tid</code></td>
+<td data-cell="8-1">the toolbar button</td>
+</tr>
+<tr>
+<td data-cell="9-0"><code>notifications/</code></td>
+<td data-cell="9-1">failure and success notifications</td>
+</tr>
+<tr>
+<td data-cell="10-0"><code>settings.tid</code>, <code>default-config.multids</code></td>
+<td data-cell="10-1">settings tab and default values</td>
+</tr>
+<tr>
+<td data-cell="11-0"><code>language/</code></td>
+<td data-cell="11-1">strings (<code>lingo.tid</code>), readme, history and licence per language</td>
 </tr>
 </tbody>
 </table>
@@ -1037,6 +1059,8 @@
 <p><strong>File names.</strong> <code>utils.sanitiseFileName</code> keeps the name readable: NFC normalisation, control characters removed, <code>/ \ : * ? " &lt; &gt; |</code> replaced by <code>_</code>, leading dots and trailing dots or spaces removed, Windows device names (<code>CON</code>, <code>NUL</code>, <code>COM1</code>…) prefixed with <code>_</code>. The name can therefore never leave the <code>files</code> folder; the route checks it again with <code>path.resolve</code>. The URI is built with <code>encodeURIComponent</code> and is always relative (<code>files/my%20photo.png</code>): it works on Node.js and in a single-file wiki saved next to its <code>files</code> folder. An absolute <code>/files/…</code> would break the single-file case.</p>
 <p><strong>Collisions.</strong> Same name and same content: the existing file is reused (<code>status: "reused"</code>). Same name, other content: <code>photo-2.png</code>, <code>photo-3.png</code>… (setting <code>rename</code>, by default) or the file is replaced (setting <code>overwrite</code>).</p>
 <p><strong>Toolbar button.</strong> Shown on a real binary tiddler that still holds its text, when the server runs the plugin. It decodes the base64 text into a <code>Blob</code>, sends it through the same route, then saves the tiddler without its text and with <code>_canonical_uri</code>. The title and the other fields stay, so links and transclusions keep working. The filesystem adaptor saves a tiddler with <code>_canonical_uri</code> as a <code>.tid</code> file and removes the old <code>.png</code> and <code>.meta</code> files.</p>
+<p><strong>Commands out and in.</strong> They rewrite the tiddler files on disk directly and leave the wiki in memory alone, so the syncer has nothing to save behind them. Each tiddler is handled on its own: the new file is written and compared (SHA-256 or byte for byte), and only then is the old one removed. The path comes from <code>$tw.utils.generateTiddlerFileInfo</code>, as when TiddlyWiki saves. A tiddler whose file holds several tiddlers, or lies outside the wiki folder, is left alone and reported. A running server would keep the old tiddlers in memory: at start, it leaves its process number in a file of the temporary folder, and the two commands refuse to run while that process exists (<code>force</code> skips the check).</p>
+<p><strong>Command export.</strong> The template is rendered through an object that inherits from the wiki and only overrides <code>getTiddler</code>, which returns the tiddlers with their files embedded. Changing the real store instead would make the filesystem adaptor write those files into the <code>tiddlers</code> folder. Without a template, it uses the one of the usual <code>--build index</code> (<code>$:/plugins/tiddlywiki/tiddlyweb/save/offline</code>, else <code>$:/core/save/all</code>).</p>
 <p><strong>Settings.</strong> The four <code>$:/config/nikorion/external-files/…</code> tiddlers are read both by the browser and by the server, from the server's own copy of the wiki: one source for the threshold, the limit, the types and the collision rule.</p>
 <h2 id="en-tests">Tests<a class="ancre" href="#en-tests"><span class="visuellement-cache">Link to section « Tests »</span><span aria-hidden="true">#</span></a></h2>
 <p>Done by hand on 2026-12-03 with TiddlyWiki 5.4.1, Node.js 26 and Firefox, on the dev wiki (<code>pnpm dev</code>):</p>
@@ -1046,6 +1070,13 @@
 <li>browser, by drag and drop and with the import button: file above the threshold written out and displayed from <code>files/</code>, file below kept embedded; file too large: notification, then normal import; name collision; button on an embedded tiddler, with a title without extension (<code>logo</code> → <code>files/logo.png</code>) and with an identical file already there;</li>
 <li><code>wiki/tiddlers/</code> after these operations: only <code>.tid</code> files, no <code>.png</code> nor <code>.meta</code>;</li>
 <li>single-file demo opened from disk: plugin inactive, normal import, a <code>files/…</code> link displays the file placed next to the HTML.</li>
+</ul>
+<p>Commands, on 2026-12-26, with TiddlyWiki 5.4.1 and Node.js 26, on copies of two real wikis (one with 3,835 tiddlers, 304 files moved, 74 MiB):</p>
+<ul>
+<li>each file moved out is identical to the original (SHA-256); after <code>--external-files-in</code>, the <code>tiddlers</code> folder is back to its first state, byte for byte;</li>
+<li>the exports made before and after the move hold the same tiddlers, field by field, apart from the list of file paths that TiddlyWiki generates;</li>
+<li>page sent by the server: 128 MiB before, 29 MiB after, and every link answers;</li>
+<li>same names, accents, missing file, several tiddlers in one JSON file, server running; both exports opened from disk in Chrome and Firefox, images and WOFF2 font displayed.</li>
 </ul>
 <h2 id="en-prior-art">Prior art<a class="ancre" href="#en-prior-art"><span class="visuellement-cache">Link to section « Prior art »</span><span aria-hidden="true">#</span></a></h2>
 <p>Saq Imtiaz's ImportToExternalFile plugin (2021) had the same idea, through an upload route and the <code>th-importing-tiddler</code> hook. Its repository states no licence, so none of its code is used here: this plugin is written from scratch. It reads the file before it enters the wiki, sends raw bytes instead of base64 in JSON, never throws in the server, and builds relative URIs with <code>/</code> on every system.</p>
@@ -1083,8 +1114,14 @@
 <main id="fr-contenu" tabindex="-1" aria-label="Français" hidden>
 <article class="prose">
 <h2 id="fr-installation">Installation<a class="ancre" href="#fr-installation"><span class="visuellement-cache">Lien vers la section « Installation »</span><span aria-hidden="true">#</span></a></h2>
-<p>Pas encore publié : ni dépôt GitHub, ni démo, ni entrée dans la bibliothèque de plugins nikorion pour l'instant.</p>
-<p>Pour un wiki local : construisez le plugin (<code>pnpm build</code>, ci-dessous), glissez <code>dist/TW-External-Files-Plugin.json</code> sur le wiki, enregistrez, puis <strong>redémarrez le serveur Node.js</strong>. La route d'envoi n'existe sur le serveur qu'une fois le plugin chargé par lui. Déclaré pour TiddlyWiki ≥ 5.3.0 ; seule la version 5.4.1 a été testée.</p>
+<p><strong>Démo en ligne</strong>&nbsp;: <a href="https://nikorion.github.io/TW-External-Files/" class="externe avec-fin" rel="noopener"><span class="mot-fin">nikorion.github.io/TW-External-Files</span></a>, pour lire la documentation et voir les réglages. La démo est un wiki mono-fichier, où le plugin reste inactif.</p>
+<p><strong>Depuis la bibliothèque de plugins nikorion</strong> (TiddlyWiki propose ensuite chaque nouvelle version en mise à jour)&nbsp;:</p>
+<ol>
+<li>Sur <a href="https://nikorion.github.io/TW-Plugin-Library/" class="externe avec-fin" rel="noopener"><span class="mot-fin">nikorion.github.io/TW-Plugin-Library</span></a>, glissez le bouton <strong>Bibliothèque de plugins nikorion</strong> sur votre wiki (une fois par wiki).</li>
+<li>Ouvrez <em>Panneau de configuration → Plugins → Obtenir d’autres plugins → Ouvrir la bibliothèque de plugins</em>, choisissez l’onglet nikorion et installez <strong>External Files</strong>.</li>
+</ol>
+<p><strong>À la main</strong>&nbsp;: téléchargez <a href="https://nikorion.github.io/TW-External-Files/TW-External-Files-Plugin.json" class="externe" rel="noopener"><code>TW-External-Files-Plugin.json</code></a> et glissez-le sur votre wiki.</p>
+<p>Dans les deux cas, enregistrez, puis <strong>redémarrez le serveur Node.js</strong>&nbsp;: la route d’envoi et les commandes n’existent qu’une fois le plugin chargé par le serveur. Déclaré pour TiddlyWiki 5.3.0 ou plus récent ; seule la version 5.4.1 a été testée.</p>
 <h2 id="fr-démarrer">Démarrer<a class="ancre" href="#fr-démarrer"><span class="visuellement-cache">Lien vers la section « Démarrer »</span><span aria-hidden="true">#</span></a></h2>
 <div class="code" role="group" aria-labelledby="fr-code-1-l">
 <div class="code-tete"><span class="code-gauche" id="fr-code-1-l"><span class="code-langue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-5-6-5M12 19h8"></path></svg>Bash</span></span><button type="button" class="copier" id="fr-code-1-b" data-copier="" hidden aria-labelledby="fr-code-1-b code-1-l"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h10a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V11a2 2 0 0 1 2-2zM5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copier-texte">Copier</span></button></div>
@@ -1093,7 +1130,7 @@
 <span class="hljs-commande">pnpm</span> lint     <span class="hljs-comment"># ESLint sur src/external-files/modules/</span>
 <span class="hljs-commande">pnpm</span> build    <span class="hljs-comment"># dist/TW-External-Files-Plugin.json et la démo dans docs/</span></code></pre>
 </div>
-<p><code>pnpm build</code> demande le lien symbolique <code>nikorion/external-files</code> dans <code>TIDDLYWIKI_PLUGIN_PATH</code> (<code>pnpm dev</code> s'en passe). Le wiki de dev écrit ses fichiers dans <code>wiki/files/</code>, ignoré par git. Son bac à sable indique si le serveur fait tourner le plugin, les réglages en cours, les tiddlers qui pointent vers un fichier et les tiddlers binaires encore intégrés.</p>
+<p><code>pnpm build</code> demande le lien symbolique <code>nikorion/external-files</code> dans <code>TIDDLYWIKI_PLUGIN_PATH</code> (<code>pnpm dev</code> s'en passe). Le wiki de dev écrit ses fichiers dans <code>wiki/files/</code>, ignoré par git. Sa page Demo indique si le serveur fait tourner le plugin, les réglages en cours, les tiddlers qui pointent vers un fichier et les tiddlers binaires encore intégrés.</p>
 <p>La démo publiée est un wiki mono-fichier : le plugin y est installé mais reste inactif, comme sur tout wiki qui n'est pas servi par Node.js.</p>
 <h2 id="fr-organisation-des-sources">Organisation des sources<a class="ancre" href="#fr-organisation-des-sources"><span class="visuellement-cache">Lien vers la section « Organisation des sources »</span><span aria-hidden="true">#</span></a></h2>
 <div class="tableau" tabindex="0" role="group" aria-labelledby="fr-tableau-titre-2">
@@ -1123,20 +1160,36 @@
 <td data-cell="3-1">réglages et règles de noms de fichier, communs aux deux côtés</td>
 </tr>
 <tr>
-<td data-cell="4-0"><code>buttons/externalise.tid</code></td>
-<td data-cell="4-1">le bouton de barre d'outils</td>
+<td data-cell="4-0"><code>modules/commands/</code></td>
+<td data-cell="4-1">commandes <code>--external-files-out</code>, <code>--external-files-in</code>, <code>--external-files-export</code></td>
 </tr>
 <tr>
-<td data-cell="5-0"><code>notifications/</code></td>
-<td data-cell="5-1">notifications d'échec et de réussite</td>
+<td data-cell="5-0"><code>modules/move.js</code></td>
+<td data-cell="5-1">ce que les deux premières commandes partagent&nbsp;: options, réécriture sûre d’un fichier de tiddler</td>
 </tr>
 <tr>
-<td data-cell="6-0"><code>settings.tid</code>, <code>default-config.multids</code></td>
-<td data-cell="6-1">onglet de réglages et valeurs par défaut</td>
+<td data-cell="6-0"><code>modules/node-files.js</code></td>
+<td data-cell="6-1">le dossier <code>files</code> sur le disque, commun à la route et aux commandes</td>
 </tr>
 <tr>
-<td data-cell="7-0"><code>language/</code></td>
-<td data-cell="7-1">chaînes (<code>lingo.tid</code>), readme, historique et licence par langue</td>
+<td data-cell="7-0"><code>modules/server-mark.js</code></td>
+<td data-cell="7-1">note qu’un serveur tourne pour le wiki</td>
+</tr>
+<tr>
+<td data-cell="8-0"><code>buttons/externalise.tid</code></td>
+<td data-cell="8-1">le bouton de barre d'outils</td>
+</tr>
+<tr>
+<td data-cell="9-0"><code>notifications/</code></td>
+<td data-cell="9-1">notifications d'échec et de réussite</td>
+</tr>
+<tr>
+<td data-cell="10-0"><code>settings.tid</code>, <code>default-config.multids</code></td>
+<td data-cell="10-1">onglet de réglages et valeurs par défaut</td>
+</tr>
+<tr>
+<td data-cell="11-0"><code>language/</code></td>
+<td data-cell="11-1">chaînes (<code>lingo.tid</code>), readme, historique et licence par langue</td>
 </tr>
 </tbody>
 </table>
@@ -1147,6 +1200,8 @@
 <p><strong>Noms de fichier.</strong> <code>utils.sanitiseFileName</code> garde le nom lisible : normalisation NFC, caractères de contrôle retirés, <code>/ \ : * ? " &lt; &gt; |</code> remplacés par <code>_</code>, points de tête et points ou espaces de fin retirés, noms de périphériques Windows (<code>CON</code>, <code>NUL</code>, <code>COM1</code>…) préfixés par <code>_</code>. Le nom ne peut donc jamais sortir du dossier <code>files</code> ; la route le revérifie avec <code>path.resolve</code>. L'URI est construite avec <code>encodeURIComponent</code> et toujours relative (<code>files/ma%20photo.png</code>) : elle marche sous Node.js et dans un wiki mono-fichier enregistré à côté de son dossier <code>files</code>. Un <code>/files/…</code> absolu casserait le cas mono-fichier.</p>
 <p><strong>Collisions.</strong> Même nom et même contenu : le fichier existant est repris (<code>status: "reused"</code>). Même nom, autre contenu : <code>photo-2.png</code>, <code>photo-3.png</code>… (réglage <code>rename</code>, par défaut) ou le fichier est remplacé (réglage <code>overwrite</code>).</p>
 <p><strong>Bouton de barre d'outils.</strong> Affiché sur un vrai tiddler binaire qui contient encore son texte, quand le serveur fait tourner le plugin. Il décode le texte base64 en <code>Blob</code>, l'envoie par la même route, puis enregistre le tiddler sans son texte et avec <code>_canonical_uri</code>. Le titre et les autres champs restent, donc liens et transclusions marchent toujours. L'adaptateur de fichiers enregistre un tiddler qui a un <code>_canonical_uri</code> en fichier <code>.tid</code> et supprime les anciens fichiers <code>.png</code> et <code>.meta</code>.</p>
+<p><strong>Commandes sortir et remettre.</strong> Elles réécrivent directement les fichiers de tiddlers sur le disque et ne touchent pas au wiki en mémoire&nbsp;: la synchronisation n’a donc rien à enregistrer derrière elles. Chaque tiddler est traité à part&nbsp;: le nouveau fichier est écrit et comparé (SHA-256 ou octet par octet), et l’ancien n’est supprimé qu’ensuite. Le chemin vient de <code>$tw.utils.generateTiddlerFileInfo</code>, comme quand TiddlyWiki enregistre. Un tiddler dont le fichier en contient plusieurs, ou se trouve hors du dossier du wiki, est laissé de côté et signalé. Un serveur en marche garderait les anciens tiddlers en mémoire&nbsp;: à son démarrage, il laisse son numéro de processus dans un fichier du dossier temporaire, et les deux commandes refusent de s’exécuter tant que ce processus existe (<code>force</code> passe outre).</p>
+<p><strong>Commande exporter.</strong> Le modèle est rendu à travers un objet qui hérite du wiki et ne remplace que <code>getTiddler</code>, qui renvoie les tiddlers avec leurs fichiers intégrés. Modifier le vrai wiki ferait écrire ces fichiers dans le dossier <code>tiddlers</code> par l’adaptateur de fichiers. Sans modèle indiqué, la commande prend celui du <code>--build index</code> habituel (<code>$:/plugins/tiddlywiki/tiddlyweb/save/offline</code>, sinon <code>$:/core/save/all</code>).</p>
 <p><strong>Réglages.</strong> Les quatre tiddlers <code>$:/config/nikorion/external-files/…</code> sont lus par le navigateur et par le serveur, depuis la copie du wiki que tient le serveur : une seule source pour le seuil, la limite, les types et la règle de collision.</p>
 <h2 id="fr-tests">Tests<a class="ancre" href="#fr-tests"><span class="visuellement-cache">Lien vers la section « Tests »</span><span aria-hidden="true">#</span></a></h2>
 <p>Faits à la main le 2026-12-03 avec TiddlyWiki 5.4.1, Node.js 26 et Firefox, sur le wiki de dev (<code>pnpm dev</code>) :</p>
@@ -1156,6 +1211,13 @@
 <li>navigateur, par glisser-déposer et par le bouton d'import : fichier au-dessus du seuil écrit à part et affiché depuis <code>files/</code>, fichier en dessous gardé intégré ; fichier trop gros : notification, puis import normal ; collision de noms ; bouton sur un tiddler intégré, avec un titre sans extension (<code>logo</code> → <code>files/logo.png</code>) et avec un fichier identique déjà présent ;</li>
 <li><code>wiki/tiddlers/</code> après ces opérations : seulement des fichiers <code>.tid</code>, ni <code>.png</code> ni <code>.meta</code> ;</li>
 <li>démo mono-fichier ouverte depuis le disque : plugin inactif, import normal, un lien <code>files/…</code> affiche le fichier posé à côté du HTML.</li>
+</ul>
+<p>Commandes, le 2026-12-26, avec TiddlyWiki 5.4.1 et Node.js 26, sur des copies de deux vrais wikis (dont un de 3 835 tiddlers, 304 fichiers sortis, 74 Mio)&nbsp;:</p>
+<ul>
+<li>chaque fichier sorti est identique à l’original (SHA-256) ; après <code>--external-files-in</code>, le dossier <code>tiddlers</code> revient à son état de départ, à l’octet près ;</li>
+<li>les exports faits avant et après le transfert contiennent les mêmes tiddlers, champ par champ, sauf la liste des chemins de fichiers que TiddlyWiki génère ;</li>
+<li>page envoyée par le serveur&nbsp;: 128 Mio avant, 29 Mio après, et tous les liens répondent ;</li>
+<li>mêmes noms, accents, fichier manquant, plusieurs tiddlers dans un fichier JSON, serveur en marche ; les deux exports ouverts depuis le disque dans Chrome et Firefox, images et police WOFF2 affichées.</li>
 </ul>
 <h2 id="fr-travaux-antérieurs">Travaux antérieurs<a class="ancre" href="#fr-travaux-antérieurs"><span class="visuellement-cache">Lien vers la section « Travaux antérieurs »</span><span aria-hidden="true">#</span></a></h2>
 <p>Le plugin ImportToExternalFile de Saq Imtiaz (2021) avait la même idée, par une route d'envoi et le hook <code>th-importing-tiddler</code>. Son dépôt n'indique aucune licence, donc aucun morceau de son code n'est repris ici : ce plugin est écrit de zéro. Il lit le fichier avant qu'il n'entre dans le wiki, envoie les octets bruts au lieu de base64 dans du JSON, ne lève jamais d'exception dans le serveur et construit des URI relatives avec des <code>/</code> sur tous les systèmes.</p>

@@ -1,5 +1,6 @@
 title: $:/plugins/nikorion/external-files/language/fr-FR/history
 type: text/vnd.tiddlywiki
 
+* ''0.2.0'' (2026-12-26) -- Trois commandes serveur : `--external-files-out` sort d’un coup tous les fichiers intégrés dans le dossier `files`, `--external-files-in` les remet, `--external-files-export` écrit le wiki en un seul fichier HTML, fichiers compris. Première version publiée.
 * ''0.1.1'' (2026-12-26) -- Les polices WOFF et WOFF2 écrites dans le dossier `files` fonctionnent désormais : le wiki reçoit la feuille de style qui les déclare. Pour les fichiers TTF et OTF, une notification renvoie vers Font Manager, qui les convertit.
 * ''0.1.0'' (2026-12-03) -- Première version : fichiers binaires glissés ou importés écrits dans le dossier `files` d’un wiki Node.js, avant d’entrer dans le wiki ; bouton //sortir ce fichier// pour les tiddlers binaires existants ; réglages du seuil de taille, de la taille maximale, des types et des collisions de noms.

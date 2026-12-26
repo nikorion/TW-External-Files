@@ -23,6 +23,40 @@ Si le fichier ne peut pas être écrit (trop gros, serveur injoignable…), une 
 
 Un tiddler binaire déjà présent dans le wiki affiche un bouton //sortir ce fichier// dans sa barre d’outils : son contenu est écrit dans le dossier `files`, et le tiddler garde son titre et ses champs mais perd son contenu, remplacé par un lien vers le fichier. Les liens et transclusions vers lui marchent toujours. Le bouton n’apparaît que sur un wiki servi par un serveur Node.js qui fait tourner le plugin.
 
+! Tout transférer d’un coup
+
+Trois commandes agissent sur un wiki entier, depuis un terminal. Dans les exemples, `monwiki` est le dossier du wiki. Sauvegardez le wiki et arrêtez d’abord son serveur : les deux premières commandes refusent de s’exécuter tant qu’il tourne.
+
+!! Sortir tous les fichiers
+
+```
+tiddlywiki monwiki --external-files-out dry-run
+tiddlywiki monwiki --external-files-out
+```
+
+La première ligne liste seulement ce qui serait sorti. La seconde le fait, avec les réglages ci-dessous (taille minimale, types). Les titres, les champs et les dates ne changent pas, donc les liens marchent toujours. Chaque copie est vérifiée avant que l’original soit supprimé. Les polices restent où elles sont.
+
+!! Les remettre
+
+```
+tiddlywiki monwiki --external-files-in
+```
+
+Intègre de nouveau les fichiers, par exemple avant de retirer le plugin. Le dossier `files` n’est pas vidé : vérifiez le wiki, puis supprimez ce dossier vous-même si rien d’autre ne s’en sert.
+
+Ces deux commandes acceptent un filtre, pour ne traiter que certains tiddlers : `--external-files-out "[tag[Vacances]]"`.
+
+!! Exporter un fichier HTML autonome
+
+```
+tiddlywiki monwiki --external-files-export monwiki.html
+tiddlywiki monwiki --external-files-export monwiki.html separate
+```
+
+La première ligne met les fichiers dans le HTML, qui peut alors être déplacé ou envoyé seul. La seconde garde un HTML léger et copie le dossier `files` à côté : les deux doivent rester ensemble. Le résultat va dans le dossier `output` du wiki. Le wiki lui-même ne change pas, et son serveur peut continuer à tourner.
+
+La commande signale les fichiers manquants, et les tiddlers qui pointent directement vers un fichier (`[img[files/photo.png]]`) : ces liens-là ne sont pas intégrés.
+
 ! Réglages
 
 //Panneau de contrôle → Paramétrage → External Files// :
@@ -36,6 +70,6 @@ Un tiddler binaire déjà présent dans le wiki affiche un bouton //sortir ce fi
 
 * Seulement sur un wiki servi par Node.js (`tiddlywiki --listen`). Après l’installation du plugin, redémarrez le serveur : d’ici là, les fichiers sont importés comme d’habitude.
 * Sauvegardez le dossier `files` avec le wiki : les fichiers ne sont plus dans les tiddlers.
-* Les liens sont relatifs (`files/…`) : une copie mono-fichier du wiki affiche les fichiers si un dossier `files` se trouve à côté du fichier HTML.
+* Les liens sont relatifs (`files/…`) : une copie mono-fichier faite avec les commandes habituelles d’enregistrement ou de construction n’affiche les fichiers que si le dossier `files` se trouve à côté. `--external-files-export` évite cela.
 * Supprimer le tiddler ne supprime pas le fichier, et annuler la fenêtre d’import laisse le fichier dans le dossier.
 * Écrire dans le dossier `files` demande le même droit qu’écrire des tiddlers. Les noms de fichier sont nettoyés (pas de dossier, aucun caractère ni nom refusé par Windows).

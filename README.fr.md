@@ -11,9 +11,16 @@ Ce README s'adresse à qui veut modifier le plugin. Le mode d'emploi se trouve d
 
 ## Installation
 
-Pas encore publié : ni dépôt GitHub, ni démo, ni entrée dans la bibliothèque de plugins nikorion pour l'instant.
+**Démo en ligne** : [nikorion.github.io/TW-External-Files](https://nikorion.github.io/TW-External-Files/), pour lire la documentation et voir les réglages. La démo est un wiki mono-fichier, où le plugin reste inactif.
 
-Pour un wiki local : construisez le plugin (`pnpm build`, ci-dessous), glissez `dist/TW-External-Files-Plugin.json` sur le wiki, enregistrez, puis **redémarrez le serveur Node.js**. La route d'envoi n'existe sur le serveur qu'une fois le plugin chargé par lui. Déclaré pour TiddlyWiki ≥ 5.3.0 ; seule la version 5.4.1 a été testée.
+**Depuis la bibliothèque de plugins nikorion** (TiddlyWiki propose ensuite chaque nouvelle version en mise à jour) :
+
+1. Sur [nikorion.github.io/TW-Plugin-Library](https://nikorion.github.io/TW-Plugin-Library/), glissez le bouton **Bibliothèque de plugins nikorion** sur votre wiki (une fois par wiki).
+2. Ouvrez *Panneau de configuration → Plugins → Obtenir d’autres plugins → Ouvrir la bibliothèque de plugins*, choisissez l’onglet nikorion et installez **External Files**.
+
+**À la main** : téléchargez [`TW-External-Files-Plugin.json`](https://nikorion.github.io/TW-External-Files/TW-External-Files-Plugin.json) et glissez-le sur votre wiki.
+
+Dans les deux cas, enregistrez, puis **redémarrez le serveur Node.js** : la route d’envoi et les commandes n’existent qu’une fois le plugin chargé par le serveur. Déclaré pour TiddlyWiki 5.3.0 ou plus récent ; seule la version 5.4.1 a été testée.
 
 ## Démarrer
 
@@ -24,7 +31,7 @@ pnpm lint     # ESLint sur src/external-files/modules/
 pnpm build    # dist/TW-External-Files-Plugin.json et la démo dans docs/
 ```
 
-`pnpm build` demande le lien symbolique `nikorion/external-files` dans `TIDDLYWIKI_PLUGIN_PATH` (`pnpm dev` s'en passe). Le wiki de dev écrit ses fichiers dans `wiki/files/`, ignoré par git. Son bac à sable indique si le serveur fait tourner le plugin, les réglages en cours, les tiddlers qui pointent vers un fichier et les tiddlers binaires encore intégrés.
+`pnpm build` demande le lien symbolique `nikorion/external-files` dans `TIDDLYWIKI_PLUGIN_PATH` (`pnpm dev` s'en passe). Le wiki de dev écrit ses fichiers dans `wiki/files/`, ignoré par git. Sa page Demo indique si le serveur fait tourner le plugin, les réglages en cours, les tiddlers qui pointent vers un fichier et les tiddlers binaires encore intégrés.
 
 La démo publiée est un wiki mono-fichier : le plugin y est installé mais reste inactif, comme sur tout wiki qui n'est pas servi par Node.js.
 
@@ -36,6 +43,10 @@ La démo publiée est un wiki mono-fichier : le plugin y est installé mais rest
 | `modules/routes/status.js` | route serveur `GET /external-files/status` |
 | `modules/startup.js` | côté navigateur : hook d'import, bouton de barre d'outils |
 | `modules/utils.js` | réglages et règles de noms de fichier, communs aux deux côtés |
+| `modules/commands/` | commandes `--external-files-out`, `--external-files-in`, `--external-files-export` |
+| `modules/move.js` | ce que les deux premières commandes partagent : options, réécriture sûre d’un fichier de tiddler |
+| `modules/node-files.js` | le dossier `files` sur le disque, commun à la route et aux commandes |
+| `modules/server-mark.js` | note qu’un serveur tourne pour le wiki |
 | `buttons/externalise.tid` | le bouton de barre d'outils |
 | `notifications/` | notifications d'échec et de réussite |
 | `settings.tid`, `default-config.multids` | onglet de réglages et valeurs par défaut |
@@ -53,6 +64,10 @@ La démo publiée est un wiki mono-fichier : le plugin y est installé mais rest
 
 **Bouton de barre d'outils.** Affiché sur un vrai tiddler binaire qui contient encore son texte, quand le serveur fait tourner le plugin. Il décode le texte base64 en `Blob`, l'envoie par la même route, puis enregistre le tiddler sans son texte et avec `_canonical_uri`. Le titre et les autres champs restent, donc liens et transclusions marchent toujours. L'adaptateur de fichiers enregistre un tiddler qui a un `_canonical_uri` en fichier `.tid` et supprime les anciens fichiers `.png` et `.meta`.
 
+**Commandes sortir et remettre.** Elles réécrivent directement les fichiers de tiddlers sur le disque et ne touchent pas au wiki en mémoire : la synchronisation n’a donc rien à enregistrer derrière elles. Chaque tiddler est traité à part : le nouveau fichier est écrit et comparé (SHA-256 ou octet par octet), et l’ancien n’est supprimé qu’ensuite. Le chemin vient de `$tw.utils.generateTiddlerFileInfo`, comme quand TiddlyWiki enregistre. Un tiddler dont le fichier en contient plusieurs, ou se trouve hors du dossier du wiki, est laissé de côté et signalé. Un serveur en marche garderait les anciens tiddlers en mémoire : à son démarrage, il laisse son numéro de processus dans un fichier du dossier temporaire, et les deux commandes refusent de s’exécuter tant que ce processus existe (`force` passe outre).
+
+**Commande exporter.** Le modèle est rendu à travers un objet qui hérite du wiki et ne remplace que `getTiddler`, qui renvoie les tiddlers avec leurs fichiers intégrés. Modifier le vrai wiki ferait écrire ces fichiers dans le dossier `tiddlers` par l’adaptateur de fichiers. Sans modèle indiqué, la commande prend celui du `--build index` habituel (`$:/plugins/tiddlywiki/tiddlyweb/save/offline`, sinon `$:/core/save/all`).
+
 **Réglages.** Les quatre tiddlers `$:/config/nikorion/external-files/…` sont lus par le navigateur et par le serveur, depuis la copie du wiki que tient le serveur : une seule source pour le seuil, la limite, les types et la règle de collision.
 
 ## Tests
@@ -64,6 +79,13 @@ Faits à la main le 2026-12-03 avec TiddlyWiki 5.4.1, Node.js 26 et Firefox, sur
 - navigateur, par glisser-déposer et par le bouton d'import : fichier au-dessus du seuil écrit à part et affiché depuis `files/`, fichier en dessous gardé intégré ; fichier trop gros : notification, puis import normal ; collision de noms ; bouton sur un tiddler intégré, avec un titre sans extension (`logo` → `files/logo.png`) et avec un fichier identique déjà présent ;
 - `wiki/tiddlers/` après ces opérations : seulement des fichiers `.tid`, ni `.png` ni `.meta` ;
 - démo mono-fichier ouverte depuis le disque : plugin inactif, import normal, un lien `files/…` affiche le fichier posé à côté du HTML.
+
+Commandes, le 2026-12-26, avec TiddlyWiki 5.4.1 et Node.js 26, sur des copies de deux vrais wikis (dont un de 3 835 tiddlers, 304 fichiers sortis, 74 Mio) :
+
+- chaque fichier sorti est identique à l’original (SHA-256) ; après `--external-files-in`, le dossier `tiddlers` revient à son état de départ, à l’octet près ;
+- les exports faits avant et après le transfert contiennent les mêmes tiddlers, champ par champ, sauf la liste des chemins de fichiers que TiddlyWiki génère ;
+- page envoyée par le serveur : 128 Mio avant, 29 Mio après, et tous les liens répondent ;
+- mêmes noms, accents, fichier manquant, plusieurs tiddlers dans un fichier JSON, serveur en marche ; les deux exports ouverts depuis le disque dans Chrome et Firefox, images et police WOFF2 affichées.
 
 ## Travaux antérieurs
 

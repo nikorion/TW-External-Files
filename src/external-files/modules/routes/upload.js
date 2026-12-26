@@ -32,7 +32,8 @@ once complete).
 		const fs = require("fs"),
 			path = require("path"),
 			crypto = require("crypto"),
-			utils = require("$:/plugins/nikorion/external-files/modules/utils.js");
+			utils = require("$:/plugins/nikorion/external-files/modules/utils.js"),
+			nodeFiles = require("$:/plugins/nikorion/external-files/modules/node-files.js");
 		let answered = false,
 			tempPath = null;
 
@@ -85,28 +86,10 @@ once complete).
 			}
 		}
 
-		function hashFile(filePath) {
-			const hash = crypto.createHash("sha256"),
-				buffer = Buffer.alloc(1024 * 1024),
-				fd = fs.openSync(filePath, "r");
-			try {
-				let read;
-				while ((read = fs.readSync(fd, buffer, 0, buffer.length, null)) > 0) {
-					hash.update(buffer.subarray(0, read));
-				}
-			} finally {
-				fs.closeSync(fd);
-			}
-			return hash.digest("hex");
-		}
-
 		// Move the complete temporary file to its final name. Synchronous on
 		// purpose: no other request of this server can slip in between the
 		// "does it exist?" check and the rename.
 		function finalise(filesDir, name, size, digest, collision) {
-			const dot = name.lastIndexOf("."),
-				base = dot > 0 ? name.slice(0, dot) : name,
-				ext = dot > 0 ? name.slice(dot) : "";
 			let candidate = name,
 				status = "created";
 			if (collision === "overwrite") {
@@ -114,21 +97,10 @@ once complete).
 					status = "overwritten";
 				}
 			} else {
-				for (let n = 2; ; n++) {
-					const target = path.join(filesDir, candidate);
-					if (!fs.existsSync(target)) {
-						break;
-					}
-					// Same content already there: reuse it instead of a copy
-					if (fs.statSync(target).size === size && hashFile(target) === digest) {
-						status = "reused";
-						break;
-					}
-					if (n > 999) {
-						throw new Error("too many files named " + name);
-					}
-					candidate = base + "-" + n + ext;
-				}
+				// Same content already there: reuse it instead of a copy
+				const free = nodeFiles.freeName(filesDir, name, size, digest);
+				candidate = free.name;
+				status = free.status;
 			}
 			const target = path.join(filesDir, candidate);
 			if (status === "reused") {
@@ -167,7 +139,7 @@ once complete).
 			if (config.maxSize > 0 && declared > config.maxSize) {
 				return refuse(413, "too-large", String(config.maxSize));
 			}
-			const filesDir = path.resolve(state.boot.wikiPath, "files");
+			const filesDir = nodeFiles.filesFolder(state.boot.wikiPath);
 			if (path.dirname(path.resolve(filesDir, name)) !== filesDir) {
 				return refuse(400, "bad-name", "");
 			}

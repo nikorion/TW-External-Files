@@ -1,6 +1,6 @@
 {
   "name": "tw-external-files",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "TiddlyWiki plugin that writes dropped binary files to the files folder of a Node.js wiki",
   "private": true,
   "type": "module",
