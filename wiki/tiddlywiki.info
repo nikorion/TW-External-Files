@@ -3,6 +3,10 @@
   "plugins": [
     "nikorion/detect-language",
     "nikorion/external-files",
+    "nikorion/components",
+    "nikorion/font-awesome",
+    "nikorion/highlight-languages",
+    "tiddlywiki/highlight",
     "nikorion/folio",
     "nikorion/palettes",
     "nikorion/fonts",
